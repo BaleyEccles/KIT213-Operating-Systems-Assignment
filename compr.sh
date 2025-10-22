@@ -18,7 +18,9 @@ output+="bzip2 $original_size $compressed_size\n"
 
 # Do gzip
 original_size=$(stat -c%s "$1")
-gzip -k "$1"
+cp "$1" "$1.tmp"
+gzip "$1"
+cp "$1.tmp" "$1"
 compressed_size=$(stat -c%s "$1.gz")
 rm "$1.gz"
 output+="gzip $original_size $compressed_size\n"
