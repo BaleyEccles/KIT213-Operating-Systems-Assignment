@@ -21,6 +21,7 @@ original_size=$(stat -c%s "$1")
 cp "$1" "$1.tmp"
 gzip "$1"
 cp "$1.tmp" "$1"
+rm "$1.tmp"
 compressed_size=$(stat -c%s "$1.gz")
 rm "$1.gz"
 output+="gzip $original_size $compressed_size\n"
